@@ -9,5 +9,6 @@ export { default as Footer } from "./layout/Footer";
 export { default as CookieBanner } from "./layout/CookieBanner";
 export { default as ScrollToTop } from "./layout/ScrollToTop";
 export { default as Dialog } from "./components/Dialog";
+export { default as Toast } from "./components/Toast";
 export { default as ScrollRegion } from "./components/ScrollRegion";
 export * from "./components/Patterns";
