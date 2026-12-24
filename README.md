@@ -59,6 +59,8 @@ setupI18n();
 </UiProvider>
 ```
 
+- **Avisos**: `<Toast notice={{ text, tone }} onClose={…} />` mostra o resultado de uma ação na
+  lateral da tela. `Notice` fica no meio da página, para o que faz parte do conteúdo dela.
 - **Links entre aplicações**: `<AppLink app="site" to="/contato">` usa a rota local quando a
   página é da própria aplicação e o endereço completo quando é de outra.
 - **Tema, idioma e cookies** acompanham o visitante: por um cookie em `*.borgonove.com` e, a

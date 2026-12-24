@@ -69,6 +69,16 @@ a.ui-card:hover { border-color: var(--ui-accent); transform: translateY(-3px); }
 body.light-theme .ui-field-error { color: #be123c; }
 .ui-notice { padding: 16px; border: 1px solid var(--ui-accent); border-radius: 10px; line-height: 1.6; }
 .ui-notice--error { border-color: #fb7185; }
+/* Below the menu (z-index 50), at the right edge; only the messages take clicks. */
+.ui-toasts { position: fixed; top: 112px; right: 16px; z-index: 40; display: grid; gap: 12px; width: min(22rem, calc(100vw - 32px)); pointer-events: none; }
+.ui-toasts:empty { display: none; }
+.ui-toast { display: flex; align-items: start; gap: 8px; padding: 8px 8px 8px 16px; border: 1px solid var(--ui-border); border-left: 4px solid var(--ui-accent); border-radius: 10px; background: var(--ui-input); color: var(--ui-text); font-size: .875rem; line-height: 1.6; box-shadow: 0 12px 32px rgb(0 0 0 / .35); pointer-events: auto; animation: ui-toast-in .2s ease-out; }
+.ui-toast--error { border-left-color: #fb7185; }
+.ui-toast p { flex: 1; min-width: 0; padding-block: 11px; overflow-wrap: anywhere; }
+.ui-toast button { flex-shrink: 0; width: 44px; height: 44px; border-radius: 8px; font-size: 1.5rem; line-height: 1; color: var(--ui-muted); }
+.ui-toast button:hover { color: var(--ui-text); }
+.ui-toast button:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: -3px; }
+@keyframes ui-toast-in { from { opacity: 0; transform: translateX(24px); } }
 .ui-empty { display: grid; justify-items: start; gap: 12px; border: 1px dashed var(--ui-border); border-radius: 16px; padding: 32px; }
 .ui-demo-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .ui-prose { display: grid; gap: 16px; line-height: 1.8; max-width: 70ch; }
@@ -87,4 +97,4 @@ body.light-theme .ui-field-error { color: #be123c; }
   .ui-page-header { flex-direction: column; }
   .ui-card-grid, .ui-demo-columns { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .ui-card { transition: none; } a.ui-card:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ui-toast { animation: none; } .ui-card { transition: none; } a.ui-card:hover { transform: none; } }

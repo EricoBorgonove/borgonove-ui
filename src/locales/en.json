@@ -55,6 +55,9 @@
     "privacyNotice": "Privacy Notice",
     "accept": "Accept"
   },
+  "toast": {
+    "close": "Close message"
+  },
   "scroll": {
     "content": "Scrollable content",
     "table": "Scrollable table"

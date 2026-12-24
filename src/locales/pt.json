@@ -55,6 +55,9 @@
     "privacyNotice": "Aviso de Privacidade",
     "accept": "Aceitar"
   },
+  "toast": {
+    "close": "Fechar aviso"
+  },
   "scroll": {
     "content": "Conteúdo com rolagem",
     "table": "Tabela com rolagem"
