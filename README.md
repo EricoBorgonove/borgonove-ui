@@ -12,17 +12,17 @@ Uma mudança aqui chega a cada aplicação quando ela atualiza a versão.
 
 Depois:
 
-1. Suba a versão no `package.json` (por exemplo, `1.0.1`), faça o commit e crie a tag:
-   `git tag v1.0.1 && git push origin main v1.0.1`
-2. Em cada aplicação, instale a versão nova e faça o push. O Dokploy publica.
+1. Suba a versão no `package.json` (por exemplo, `1.0.1`), faça o commit e o push na `main`.
+2. Copie o código completo do commit (`git rev-parse HEAD`). Em cada aplicação, instale
+   por ele e faça o push. O Dokploy publica.
 
    ```bash
-   npm install -D https://github.com/EricoBorgonove/borgonove-ui/archive/refs/tags/v1.0.1.tar.gz
+   npm install -D https://github.com/EricoBorgonove/borgonove-ui/archive/CODIGO_DO_COMMIT.tar.gz
    ```
 
-Nunca mova uma tag já publicada: crie outra versão.
+O código do commit fixa a versão: cada aplicação só muda quando for atualizada.
 
-Para testar antes de criar a tag, rode `npm pack` aqui e, na aplicação,
+Para testar antes do push, rode `npm pack` aqui e, na aplicação,
 `npm install --no-save ../borgonove-ui/borgonove-ui-1.0.1.tgz`.
 
 ## Usar em uma aplicação nova
