@@ -1,0 +1,61 @@
+{
+  "navbar": {
+    "me": "Perfil",
+    "roadmaps": "Roadmaps",
+    "blog": "Blog",
+    "utilities": "Utilidades",
+    "subjects": "Disciplinas",
+    "certificates": "Certificados",
+    "contact": "Contato",
+    "talkToUs": "Fale conosco",
+    "search": {
+      "open": "Buscar",
+      "placeholder": "Pesquisar...",
+      "none": "Nenhum resultado encontrado."
+    },
+    "adminArea": "Área administrativa",
+    "menuOpen": "Abrir menu",
+    "language": "Idioma",
+    "theme": {
+      "toLight": "Ativar modo claro",
+      "toDark": "Ativar modo escuro",
+      "light": "Modo claro",
+      "dark": "Modo escuro",
+      "darkActive": "Modo escuro ativo",
+      "lightActive": "Modo claro ativo"
+    }
+  },
+  "footer": {
+    "ctaTitle": "Vamos conversar?",
+    "ctaText": "Conte sua ideia e vamos transformar em um projeto real.",
+    "ctaButton": "Fale conosco",
+    "description": "Soluções digitais com foco em performance, estratégia e impacto real.",
+    "privacyNotice": "Aviso de Privacidade",
+    "contact": "Contato",
+    "education": "Educação Tecnológica",
+    "educationItems": [
+      "Ensino de Programação",
+      "Cursos Profissionalizantes",
+      "Educação a Distância",
+      "Criação de Portfólios",
+      "Aulas Particulares"
+    ],
+    "services": "Serviços",
+    "serviceItems": [
+      "Sites e landing pages",
+      "Sistemas sob medida",
+      "Consultoria técnica"
+    ],
+    "support": "Atendimento:",
+    "supportHours": "Seg–Sex, 09h às 18h"
+  },
+  "cookieBanner": {
+    "text": "Nós usamos cookies e outras tecnologias semelhantes para melhorar a sua experiência em nossos serviços, personalizar publicidade e recomendar conteúdo de seu interesse. Ao utilizar nossos serviços, você está ciente dessa funcionalidade. Informamos ainda que atualizamos nosso",
+    "privacyNotice": "Aviso de Privacidade",
+    "accept": "Aceitar"
+  },
+  "scroll": {
+    "content": "Conteúdo com rolagem",
+    "table": "Tabela com rolagem"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "navbar": {
+    "me": "Profile",
+    "roadmaps": "Roadmaps",
+    "blog": "Blog",
+    "utilities": "Utilities",
+    "subjects": "Subjects",
+    "certificates": "Certificates",
+    "contact": "Contact",
+    "talkToUs": "Talk to us",
+    "search": {
+      "open": "Search",
+      "placeholder": "Search...",
+      "none": "No results found."
+    },
+    "adminArea": "Admin area",
+    "menuOpen": "Open menu",
+    "language": "Language",
+    "theme": {
+      "toLight": "Enable light mode",
+      "toDark": "Enable dark mode",
+      "light": "Light mode",
+      "dark": "Dark mode",
+      "darkActive": "Dark mode active",
+      "lightActive": "Light mode active"
+    }
+  },
+  "footer": {
+    "ctaTitle": "Let's talk?",
+    "ctaText": "Share your idea and let's turn it into a real project.",
+    "ctaButton": "Talk to us",
+    "description": "Digital solutions focused on performance, strategy and real impact.",
+    "privacyNotice": "Privacy Notice",
+    "contact": "Contact",
+    "education": "Technology Education",
+    "educationItems": [
+      "Programming Teaching",
+      "Professional Courses",
+      "Distance Education",
+      "Portfolio Building",
+      "Private Lessons"
+    ],
+    "services": "Services",
+    "serviceItems": [
+      "Websites and landing pages",
+      "Custom systems",
+      "Technical consulting"
+    ],
+    "support": "Support:",
+    "supportHours": "Mon–Fri, 09:00 to 18:00"
+  },
+  "cookieBanner": {
+    "text": "We use cookies and similar technologies to improve your experience in our services, personalize advertising and recommend content of your interest. By using our services, you acknowledge this functionality. We also inform you that we have updated our",
+    "privacyNotice": "Privacy Notice",
+    "accept": "Accept"
+  },
+  "scroll": {
+    "content": "Scrollable content",
+    "table": "Scrollable table"
+  }
+}
