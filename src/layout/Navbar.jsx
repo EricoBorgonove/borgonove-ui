@@ -253,7 +253,7 @@ export default function Navbar() {
           <span className="sr-only">Borgonove.tech</span>
         </AppLink>
 
-        <nav className="hidden xl:flex flex-1 min-w-0 justify-center gap-5 2xl:gap-8 text-sm font-medium">
+        <nav className="hidden xl:flex flex-1 min-w-0 justify-center gap-5 text-sm font-medium">
           <span
             className="text-cyan-300 whitespace-nowrap"
             title={t("navbar.adminArea")}
