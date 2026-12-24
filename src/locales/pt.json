@@ -5,7 +5,7 @@
     "blog": "Blog",
     "utilities": "Utilidades",
     "subjects": "Disciplinas",
-    "certificates": "Certificados",
+    "studentArea": "Área do aluno",
     "contact": "Contato",
     "talkToUs": "Fale conosco",
     "search": {
@@ -33,6 +33,7 @@
     "privacyNotice": "Aviso de Privacidade",
     "contact": "Contato",
     "education": "Educação Tecnológica",
+    "validateCertificate": "Validar certificado",
     "educationItems": [
       "Ensino de Programação",
       "Cursos Profissionalizantes",

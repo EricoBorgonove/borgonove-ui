@@ -202,6 +202,12 @@ export default function Footer() {
                 <span>{item}</span>
               </li>
             ))}
+            <li className="flex items-center justify-center md:justify-start gap-2">
+              <IconChevronRight />
+              <AppLink app="certificados" to="/" className="underline underline-offset-4 hover:text-cyan-400 transition">
+                {t("footer.validateCertificate")}
+              </AppLink>
+            </li>
           </ul>
         </div>
 

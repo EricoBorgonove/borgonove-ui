@@ -5,7 +5,7 @@
     "blog": "Blog",
     "utilities": "Utilities",
     "subjects": "Subjects",
-    "certificates": "Certificates",
+    "studentArea": "Student area",
     "contact": "Contact",
     "talkToUs": "Talk to us",
     "search": {
@@ -33,6 +33,7 @@
     "privacyNotice": "Privacy Notice",
     "contact": "Contact",
     "education": "Technology Education",
+    "validateCertificate": "Validate certificate",
     "educationItems": [
       "Programming Teaching",
       "Professional Courses",
