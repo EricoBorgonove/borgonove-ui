@@ -1,6 +1,6 @@
 {
   "name": "@borgonove/ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Menu, rodapé, tema e componentes das aplicações da Borgonove Tech",
   "type": "module",
   "repository": "github:EricoBorgonove/borgonove-ui",

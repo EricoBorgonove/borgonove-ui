@@ -13,5 +13,5 @@ export const NAV_ITEMS = [
   { key: "blog", app: "site", path: "/blog" },
   { key: "utilities", app: "site", path: "/utilidades" },
   { key: "subjects", app: "site", path: "/disciplinas" },
-  { key: "certificates", app: "certificados", path: "/" },
+  { key: "studentArea", app: "certificados", path: "/entrar" },
 ];
