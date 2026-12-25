@@ -61,6 +61,9 @@ setupI18n();
 
 - **Avisos**: `<Toast notice={{ text, tone }} onClose={…} />` mostra o resultado de uma ação na
   lateral da tela. `Notice` fica no meio da página, para o que faz parte do conteúdo dela.
+- **Texto formatado**: `<RichTextEditor id value onChange labelledBy />`, de `@borgonove/ui/RichTextEditor`, edita, e
+  `<RichText>{markdown}</RichText>`, de `@borgonove/ui/RichText`, mostra. O texto é salvo em Markdown. Usado no blog e nos
+  cursos. Carregue o editor com `lazy()`: ele é pesado.
 - **Links entre aplicações**: `<AppLink app="site" to="/contato">` usa a rota local quando a
   página é da própria aplicação e o endereço completo quando é de outra.
 - **Tema, idioma e cookies** acompanham o visitante: por um cookie em `*.borgonove.com` e, a
