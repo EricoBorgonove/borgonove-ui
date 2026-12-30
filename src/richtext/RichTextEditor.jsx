@@ -4,7 +4,7 @@ import { history, redo, undo } from "prosemirror-history";
 import { InputRule, inputRules, textblockTypeInputRule, wrappingInputRule } from "prosemirror-inputrules";
 import { keymap } from "prosemirror-keymap";
 import { liftListItem, sinkListItem, splitListItem, wrapInList } from "prosemirror-schema-list";
-import { EditorState } from "prosemirror-state";
+import { EditorState, NodeSelection, Selection } from "prosemirror-state";
 import { EditorView } from "prosemirror-view";
 import "prosemirror-view/style/prosemirror.css";
 import { Button, Input } from "../components/Patterns";
@@ -33,6 +33,15 @@ const TEXT_PT = {
   linkRemove: "Remover link",
   linkCancel: "Cancelar",
   linkInvalid: "Endereço inválido. Ex.: www.borgonove.com",
+  image: "Imagem",
+  imageChoose: "Escolher imagem",
+  imageDescription: "Descrição da imagem (opcional)",
+  imageHelp: "O que a imagem mostra, para quem não consegue vê-la.",
+  imageInsert: "Inserir imagem",
+  imageSave: "Salvar descrição",
+  imageRemove: "Remover imagem",
+  imageSending: "Enviando a imagem…",
+  imageFailed: "Não foi possível enviar a imagem. Tente de novo.",
 };
 
 /** Nearest node of one of the given types around the cursor, as { node, pos }, or null. */
@@ -156,12 +165,18 @@ function currentLink(state) {
   return found && found.from <= $from.pos && $from.pos <= found.to ? found : null;
 }
 
+const imagesIn = (transfer) => [...(transfer?.files ?? [])].filter((file) => file.type.startsWith("image/"));
+
 /**
  * Formatted text field. `value` and `onChange` use Markdown, but the person
  * only sees formatted text. Opening a text never rewrites it: `onChange` runs
  * only when the text changes.
+ *
+ * With `uploadImage(file)`, which resolves to { url } or { message }, images can be
+ * chosen, pasted and dropped in the text. Without it, there is no image button.
  */
-export default function RichTextEditor({ id, value, onChange, labelledBy, describedBy, invalid, txt = TEXT_PT }) {
+export default function RichTextEditor({ id, value, onChange, uploadImage, labelledBy, describedBy, invalid, txt: ownTxt }) {
+  const txt = { ...TEXT_PT, ...ownTxt };
   const mountRef = useRef(null);
   const viewRef = useRef(null);
   const markdownRef = useRef(value);
@@ -169,22 +184,77 @@ export default function RichTextEditor({ id, value, onChange, labelledBy, descri
   const [state, setState] = useState(null);
   // null: closed. Otherwise { href, from, to, error }.
   const [linkForm, setLinkForm] = useState(null);
+  // null: closed. Otherwise { alt, file } for a new image or { alt, pos } for the one selected.
+  const [imageForm, setImageForm] = useState(null);
+  const [imageStatus, setImageStatus] = useState(null);
+  const uploadImageRef = useRef(uploadImage);
 
   useEffect(() => {
     onChangeRef.current = onChange;
+    uploadImageRef.current = uploadImage;
   });
 
   function openLink() {
     const view = viewRef.current;
     const { from, to, empty } = view.state.selection;
     const link = currentLink(view.state);
+    setImageForm(null);
     setLinkForm(link && empty ? { ...link, exists: true } : { href: link?.href ?? "", from, to, exists: Boolean(link) });
+  }
+
+  function openImage() {
+    const { selection } = viewRef.current.state;
+    setLinkForm(null);
+    setImageStatus(null);
+    setImageForm(selection.node?.type === nodes.image ? { alt: selection.node.attrs.alt ?? "", pos: selection.from } : { alt: "", file: null });
+  }
+
+  function insertImage(src, alt) {
+    const { state: current } = viewRef.current;
+    viewRef.current.dispatch(current.tr.replaceSelectionWith(nodes.image.create({ src, alt: alt.trim() || null }), false).scrollIntoView());
+  }
+
+  /** Sends the images, in order, and puts each one where the cursor is. Resolves to false when one fails. */
+  async function sendImages(files, alt = "") {
+    setImageStatus({ text: txt.imageSending });
+    for (const file of files) {
+      const result = await Promise.resolve(uploadImageRef.current(file)).catch(() => null);
+      // The editor was closed meanwhile.
+      if (!viewRef.current) return false;
+      if (!result?.url) {
+        setImageStatus({ error: true, text: result?.message || txt.imageFailed });
+        return false;
+      }
+      insertImage(result.url, alt);
+    }
+    setImageStatus(null);
+    return true;
+  }
+
+  /** Images pasted or dropped. False leaves the event to the editor. */
+  function takeImages(view, event, transfer) {
+    const files = uploadImageRef.current ? imagesIn(transfer) : [];
+    // Copied from a page or from Word, the text comes with an image of itself.
+    if (files.length === 0 || transfer.getData("text/plain") || blockActive(view.state, nodes.code_block)) return false;
+    event.preventDefault();
+    sendImages(files);
+    return true;
   }
 
   useEffect(() => {
     const view = new EditorView(mountRef.current, {
       state: createState(markdownRef.current, openLink),
       clipboardTextParser: (text) => parsePastedText(text),
+      handlePaste: (current, event) => takeImages(current, event, event.clipboardData),
+      handleDrop(current, event) {
+        // Something of the text itself is being moved.
+        if (current.dragging) return false;
+        const target = current.posAtCoords({ left: event.clientX, top: event.clientY });
+        if (target && uploadImageRef.current && imagesIn(event.dataTransfer).length > 0) {
+          current.dispatch(current.state.tr.setSelection(Selection.near(current.state.doc.resolve(target.pos))));
+        }
+        return takeImages(current, event, event.dataTransfer);
+      },
       dispatchTransaction(transaction) {
         const next = view.state.apply(transaction);
         view.updateState(next);
@@ -192,6 +262,7 @@ export default function RichTextEditor({ id, value, onChange, labelledBy, descri
         if (transaction.docChanged) {
           // Positions kept by an open link form would be stale.
           setLinkForm(null);
+          setImageForm(null);
           markdownRef.current = toMarkdown(next.doc);
           onChangeRef.current(markdownRef.current);
         }
@@ -260,6 +331,28 @@ export default function RichTextEditor({ id, value, onChange, labelledBy, descri
     run((current, dispatch) => dispatch(current.tr.removeMark(from, to, marks.link)));
   }
 
+  function closeImage() {
+    setImageForm(null);
+    setImageStatus(null);
+    viewRef.current.focus();
+  }
+
+  async function applyImage() {
+    const { alt, file, pos } = imageForm;
+    if (pos !== undefined) {
+      run((current, dispatch) => {
+        const tr = current.tr.setNodeAttribute(pos, "alt", alt.trim() || null);
+        dispatch(tr.setSelection(NodeSelection.create(tr.doc, pos)));
+      });
+      setImageForm(null);
+    } else if (file && (await sendImages([file], alt))) viewRef.current?.focus();
+  }
+
+  function removeImage() {
+    run((current, dispatch) => dispatch(current.tr.delete(imageForm.pos, imageForm.pos + 1)));
+  }
+
+  const sending = Boolean(imageStatus && !imageStatus.error);
   const inCode = Boolean(state && blockActive(state, nodes.code_block));
   const buttons = state
     ? [
@@ -271,7 +364,8 @@ export default function RichTextEditor({ id, value, onChange, labelledBy, descri
         { key: "orderedList", command: toggleList(nodes.ordered_list), pressed: ancestor(state, nodes.bullet_list, nodes.ordered_list)?.node.type === nodes.ordered_list },
         { key: "quote", command: toggleQuote, pressed: Boolean(ancestor(state, nodes.blockquote)) },
         { key: "code", command: toggleBlock(nodes.code_block), pressed: inCode },
-        { key: "link", pressed: markActive(state, marks.link), disabled: inCode },
+        { key: "link", open: openLink, pressed: markActive(state, marks.link), disabled: inCode },
+        ...(uploadImage ? [{ key: "image", open: openImage, pressed: state.selection.node?.type === nodes.image, disabled: inCode || sending }] : []),
         { key: "clear", command: clearFormatting },
         { key: "undo", command: undo, disabled: !undo(state) },
         { key: "redo", command: redo, disabled: !redo(state) },
@@ -281,7 +375,7 @@ export default function RichTextEditor({ id, value, onChange, labelledBy, descri
   return (
     <div className="ui-rich-editor">
       <div role="toolbar" aria-label={txt.label} aria-controls={id} className="ui-rich-editor-format">
-        {buttons.map(({ key, command, pressed, disabled }) => (
+        {buttons.map(({ key, command, open, pressed, disabled }) => (
           <button
             key={key}
             type="button"
@@ -289,7 +383,7 @@ export default function RichTextEditor({ id, value, onChange, labelledBy, descri
             disabled={disabled}
             // Keeps the selection in the text.
             onMouseDown={(event) => event.preventDefault()}
-            onClick={() => (command ? run(command) : openLink())}
+            onClick={() => (command ? run(command) : open())}
           >
             {txt[key]}
           </button>
@@ -332,6 +426,60 @@ export default function RichTextEditor({ id, value, onChange, labelledBy, descri
           {linkForm.exists && <Button variant="secondary" onClick={removeLink}>{txt.linkRemove}</Button>}
           <Button variant="secondary" onClick={closeLink}>{txt.linkCancel}</Button>
         </div>
+      )}
+
+      {imageForm && (
+        <div
+          className="ui-rich-editor-link"
+          onKeyDown={(event) => {
+            if (event.key === "Escape") closeImage();
+            if (event.key === "Enter" && event.target.type === "text") {
+              event.preventDefault();
+              applyImage();
+            }
+          }}
+        >
+          {imageForm.pos === undefined && (
+            <label className="ui-button ui-button--secondary ui-rich-editor-file">
+              <span>{imageForm.file?.name ?? txt.imageChoose}</span>
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                className="sr-only"
+                autoFocus
+                disabled={sending}
+                onChange={(event) => {
+                  const file = event.target.files?.[0];
+                  if (file) setImageForm((current) => ({ ...current, file }));
+                  setImageStatus(null);
+                }}
+              />
+            </label>
+          )}
+          <div className="ui-field">
+            <label htmlFor={`${id}-image`}>{txt.imageDescription}</label>
+            <Input
+              id={`${id}-image`}
+              type="text"
+              maxLength={300}
+              autoComplete="off"
+              value={imageForm.alt}
+              onChange={(event) => setImageForm({ ...imageForm, alt: event.target.value })}
+              aria-describedby={`${id}-image-help`}
+            />
+            <p id={`${id}-image-help`} className="ui-muted">{txt.imageHelp}</p>
+          </div>
+          <Button variant="primary" disabled={sending || (imageForm.pos === undefined && !imageForm.file)} onClick={applyImage}>
+            {imageForm.pos === undefined ? txt.imageInsert : txt.imageSave}
+          </Button>
+          {imageForm.pos !== undefined && <Button variant="secondary" onClick={removeImage}>{txt.imageRemove}</Button>}
+          <Button variant="secondary" onClick={closeImage}>{txt.linkCancel}</Button>
+        </div>
+      )}
+      {imageStatus && (
+        <p role={imageStatus.error ? "alert" : "status"} className={`ui-rich-editor-status ${imageStatus.error ? "ui-field-error" : "ui-muted"}`}>
+          {imageStatus.text}
+        </p>
       )}
 
       <div ref={mountRef} />
