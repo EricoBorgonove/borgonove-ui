@@ -1,3 +1,4 @@
+import { AppLink } from "../AppLink";
 import { useUi } from "../uiContext";
 import { Link } from "react-router-dom";
 import { useId } from "react";
@@ -55,12 +56,12 @@ export function CardGrid({ children, className = "", ...props }) {
   return <div className={`ui-card-grid ${className}`} {...props}>{children}</div>;
 }
 
-export function ContentCard({ title, description, badge, to, action = "Explorar", unavailable = false, unavailableLabel = "Em breve", headingAs = "h3" }) {
+export function ContentCard({ title, description, badge, app, to, action = "Explorar", unavailable = false, unavailableLabel = "Em breve", headingAs = "h3" }) {
   const { translate: uiText } = useUi();
 
   const Heading = headingAs;
   const content = <>{badge && <Badge>{uiText(badge)}</Badge>}<Heading>{uiText(title)}</Heading><p className="ui-muted">{uiText(description)}</p><span className="ui-card-action">{uiText(unavailable ? unavailableLabel : <>{uiText(action)} <span aria-hidden="true">→</span></>)}</span></>;
-  return unavailable ? <article className="ui-card ui-card--unavailable">{uiText(content)}</article> : <Link className="ui-card" to={to}>{uiText(content)}</Link>;
+  return unavailable ? <article className="ui-card ui-card--unavailable">{uiText(content)}</article> : app ? <AppLink className="ui-card" app={app} to={to}>{uiText(content)}</AppLink> : <Link className="ui-card" to={to}>{uiText(content)}</Link>;
 }
 
 export function Field({ label, hint, error, ...props }) {

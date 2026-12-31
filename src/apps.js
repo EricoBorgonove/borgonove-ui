@@ -1,7 +1,8 @@
-/** Address of each application. A new one (blog, assinador) starts here. */
+/** Address of each application. A new one (blog) starts here. */
 export const APPS = {
   site: "https://www.borgonove.com",
   certificados: "https://certificados.borgonove.com",
+  assinador: "https://assinatura.borgonove.com",
 };
 
 /**

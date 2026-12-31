@@ -2,7 +2,7 @@
 
 Menu, rodapé, tema e componentes usados pelas aplicações da Borgonove Tech: o
 [site](https://github.com/EricoBorgonove/borgonove.com), os
-[certificados](https://github.com/EricoBorgonove/certificado) e as próximas (blog, assinador).
+[certificados](https://github.com/EricoBorgonove/certificado), o assinador e as próximas (blog).
 Uma mudança aqui chega a cada aplicação quando ela atualiza a versão.
 
 ## Mudar o menu ou o rodapé
@@ -66,7 +66,10 @@ setupI18n();
   cursos. Com `uploadImage={async (file) => ({ url }) ou ({ message })}`, o editor ganha o botão Imagem e aceita imagens
   coladas e arrastadas; onde guardar é da aplicação. Carregue o editor com `lazy()`: ele é pesado.
 - **Links entre aplicações**: `<AppLink app="site" to="/contato">` usa a rota local quando a
-  página é da própria aplicação e o endereço completo quando é de outra.
+  página é da própria aplicação e o endereço completo quando é de outra. `<ContentCard app="assinador" to="/">` faz o
+  mesmo com um cartão.
+- **Aplicação sem React nas páginas** (assinador): o menu e o rodapé são montados sobre o HTML do servidor. Use uma chave que
+  não existe em `APPS` (`<UiProvider app="externo">`), para todo link abrir a página de verdade.
 - **Tema, idioma e cookies** acompanham o visitante: por um cookie em `*.borgonove.com` e, a
   partir de outro domínio (borgonove.tech), pelo link.
 - **Busca**: fora do site, o menu lê `https://www.borgonove.com/busca/pt.json`. Se a aplicação

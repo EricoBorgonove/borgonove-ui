@@ -220,6 +220,12 @@ export default function Footer() {
                 <span>{item}</span>
               </li>
             ))}
+            <li className="flex items-center justify-center md:justify-start gap-2">
+              <IconChevronRight />
+              <AppLink app="assinador" to="/" className="underline underline-offset-4 hover:text-cyan-400 transition">
+                {t("footer.signDocuments")}
+              </AppLink>
+            </li>
           </ul>
           <div className="mt-4 text-xs text-slate-500">
             <p>{t("footer.support")}</p>
