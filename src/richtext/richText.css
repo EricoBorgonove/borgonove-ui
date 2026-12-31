@@ -32,6 +32,11 @@
 .ui-rich-editor-format button:disabled { opacity: .5; cursor: not-allowed; }
 .ui-rich-editor-link { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; padding: 12px; border-bottom: 1px solid var(--ui-border); }
 .ui-rich-editor-link .ui-field { flex: 1 1 16rem; }
+.ui-rich-editor-file { max-width: 100%; cursor: pointer; overflow-wrap: anywhere; }
+.ui-rich-editor-file:focus-within { outline: 3px solid var(--ui-accent); outline-offset: 3px; }
+.ui-rich-editor-status { padding: 12px 16px; border-bottom: 1px solid var(--ui-border); font-size: .875rem; }
+.ui-rich-editor-content img { cursor: pointer; }
+.ui-rich-editor-content img.ProseMirror-selectednode { outline: 3px solid var(--ui-accent); outline-offset: 2px; }
 /* Scrolls inside, so the buttons stay in view in a long text. */
 .ui-rich-editor-content { min-height: 20rem; max-height: 80vh; overflow-y: auto; font-size: 1.0625rem; padding: 16px; border-radius: 0 0 10px 10px; white-space: pre-wrap; }
 .ui-rich-editor-content:focus-visible { outline: 3px solid var(--ui-accent); outline-offset: 2px; }
